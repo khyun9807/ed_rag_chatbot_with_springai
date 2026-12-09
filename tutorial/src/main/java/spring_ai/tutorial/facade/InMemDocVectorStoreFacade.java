@@ -103,12 +103,13 @@ public class InMemDocVectorStoreFacade {
         try{
             SearchRequest searchRequest = SearchRequest.builder()
                     .query(query)
+                    //.filterExpression("")
                     .topK(maxResults)
                     .build();
 
             List<Document> documents = vectorStore.similaritySearch(searchRequest);
 
-            List<DocumentSearchResult> result = documents.stream().map(document -> {
+            return documents.stream().map(document -> {
                 DocumentSearchResult documentSearchResult = new DocumentSearchResult();
                 documentSearchResult.setId(document.getMetadata().get("id").toString());
                 documentSearchResult.setContent(document.getText());
@@ -116,8 +117,6 @@ public class InMemDocVectorStoreFacade {
                 documentSearchResult.setMetadata(document.getMetadata());
                 return documentSearchResult;
             }).toList();
-
-            return result;
         }
         catch (Exception e){
             log.error("Error similaritySearch", e);
